@@ -5,56 +5,86 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KioskVM Dashboard</title>
     <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: #121214;
-            color: #eeeeee;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #0d0e12;
+            color: #ffffff;
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
-            margin: 0;
+            min-height: 100vh;
+            padding: 20px;
         }
         .container {
             text-align: center;
-            background: #1e1e24;
-            padding: 40px;
-            border-radius: 16px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-            max-width: 450px;
+            background: #16171d;
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+            max-width: 500px;
             width: 100%;
-            border: 1px solid #2d2d35;
+            border: 1px solid #222530;
         }
         h1 {
-            color: #ffffff;
-            margin-bottom: 8px;
-            font-size: 2rem;
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+            background: linear-gradient(45deg, #ffffff, #a0a5b5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
         p {
-            color: #a0a0aa;
-            margin-bottom: 24px;
+            color: #717684;
+            font-size: 0.95rem;
+            margin-bottom: 32px;
+            font-weight: 500;
         }
-        .links-list {
+        .links-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+        .link-card {
             display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-        .link-button {
-            display: block;
-            padding: 14px;
-            background-color: #007acc;
-            color: white;
+            align-items: center;
+            padding: 16px 24px;
+            background-color: #ffffff;
+            color: #0d0e12;
             text-decoration: none;
-            border-radius: 8px;
+            border-radius: 14px;
             font-weight: 600;
-            font-size: 1rem;
-            transition: background 0.2s ease, transform 0.1s ease;
+            font-size: 1.1rem;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid transparent;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
         }
-        .link-button:hover {
-            background-color: #0062a3;
-            transform: translateY(-1px);
+        /* Icon styling */
+        .link-card img {
+            width: 28px;
+            height: 28px;
+            margin-right: 16px;
+            object-fit: contain;
+            transition: filter 0.25s ease;
         }
-        .link-button:active {
+        /* White to Black Hover Effect */
+        .link-card:hover {
+            background-color: #0d0e12;
+            color: #ffffff;
+            border-color: #2c3040;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        }
+        /* Keeps icons clear or handles inverted colors when hovering if necessary */
+        .link-card:hover img {
+            filter: drop-shadow(0 0 4px rgba(255,255,255,0.2));
+        }
+        .link-card:active {
             transform: translateY(0);
         }
     </style>
@@ -63,17 +93,38 @@
 
     <div class="container">
         <h1>KioskVM</h1>
-        <p>Quick Access Portal</p>
+        <p>System Hub & Applications</p>
         
-        <div class="links-list">
-            <a href="https://music.youtube.com" target="_blank" class="link-button">YouTube Music</a>
-            <a href="https://open.spotify.com" target="_blank" class="link-button">Spotify</a>
+        <div class="links-grid">
+            <a href="https://music.youtube.com" target="_blank" class="link-card">
+                <img src="https://cdn.simpleicons.org/youtubemusic/FF0000" alt="YouTube Music Logo">
+                YouTube Music
+            </a>
             
-            <a href="https://www.bbc.com/news" target="_blank" class="link-button">BBC News</a>
-            <a href="https://www.wikipedia.org" target="_blank" class="link-button">Wikipedia</a>
+            <a href="https://open.spotify.com" target="_blank" class="link-card">
+                <img src="https://cdn.simpleicons.org/spotify/1ED760" alt="Spotify Logo">
+                Spotify
+            </a>
             
-            <a href="https://www.google.com" target="_blank" class="link-button">Google Search</a>
-            <a href="https://www.weather.com" target="_blank" class="link-button">Weather Updates</a>
+            <a href="https://www.bbc.com/news" target="_blank" class="link-card">
+                <img src="https://cdn.simpleicons.org/bbc/000000" alt="BBC Logo" style="filter: invert(1); background: #000; padding: 2px; border-radius: 4px;">
+                BBC News
+            </a>
+            
+            <a href="https://www.wikipedia.org" target="_blank" class="link-card">
+                <img src="https://cdn.simpleicons.org/wikipedia/000000" alt="Wikipedia Logo">
+                Wikipedia
+            </a>
+            
+            <a href="https://www.google.com" target="_blank" class="link-card">
+                <img src="https://cdn.simpleicons.org/google/4285F4" alt="Google Logo">
+                Google Search
+            </a>
+            
+            <a href="https://weather.com" target="_blank" class="link-card">
+                <img src="https://cdn.simpleicons.org/theweatherchannel/005596" alt="Weather Logo">
+                Weather Updates
+            </a>
         </div>
     </div>
 
